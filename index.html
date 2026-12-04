@@ -15,13 +15,18 @@
     </header>
     <p class="notice" id="demo">測試資料｜未連接資料庫、未驗證密碼。請勿輸入真實密碼或姓名。</p>
     <section aria-labelledby="schedule-title">
-      <div class="section-head"><h2 id="schedule-title">七天時段表</h2><span>台北時間</span></div>
-      <p class="hint" id="schedule-hint">點選空白格預填時段。左右滑動查看其他日期。</p>
+      <div class="section-head"><h2 id="schedule-title">七天時段表</h2><span id="week-range"></span></div>
+      <p class="hint" id="schedule-hint">台北時間 · 點右上方「新增預約」填單，點灰色區塊查看預約詳情。</p>
       <p id="feedback" class="feedback" role="status" hidden></p>
-      <div class="calendar" tabindex="0" role="region" aria-labelledby="schedule-title" aria-describedby="schedule-hint">
+      <div class="calendar" role="region" aria-labelledby="schedule-title" aria-describedby="schedule-hint">
         <table id="schedule" aria-labelledby="schedule-title"></table>
       </div>
     </section>
+    <dialog id="details" aria-labelledby="detail-name">
+      <h2 id="detail-name"></h2>
+      <p id="detail-time"></p>
+      <form method="dialog"><button class="button">關閉</button></form>
+    </dialog>
     <noscript><p>請啟用 JavaScript 查看時段表。</p></noscript>
     <footer>NUK HOT MUSIC · v0.7</footer>
   </main>

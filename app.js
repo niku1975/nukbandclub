@@ -76,6 +76,7 @@ function showFeedback(id, message) {
 function renderSchedule(days) {
   const { bookings } = getBookings(days);
   const table = document.getElementById("schedule");
+  document.getElementById("week-range").textContent = days[0].label + " – " + days[6].label;
   table.replaceChildren();
   const header = table.createTHead().insertRow();
   const time = element("th", "時間");
@@ -84,8 +85,10 @@ function renderSchedule(days) {
   days.forEach((day, index) => {
     const cell = element("th", "", index === 0 ? "today" : "");
     cell.scope = "col";
-    cell.append(element("span", index === 0 ? `${day.label} 今天` : day.label, "date-label"),
-      element("span", day.weekday, "weekday"));
+    cell.setAttribute("aria-label", day.key + " " + day.weekday);
+    cell.append(element("span", day.weekday, "weekday"),
+      element("strong", String(Number(day.key.slice(-2))), "date-label"));
+    if (index === 0) cell.append(element("small", "今天"));
     header.append(cell);
   });
 
@@ -108,13 +111,20 @@ function renderSchedule(days) {
         const cell = row.insertCell();
         cell.className = "reserved";
         cell.rowSpan = (entry.end - entry.start) / STEP;
-        cell.append(element("strong", entry.name), element("span", `${clock(entry.start)}–${clock(entry.end)}`));
+        const range = clock(entry.start) + "–" + clock(entry.end);
+        const card = element("button", "", "booking-card");
+        card.type = "button";
+        card.setAttribute("aria-label", day.label + " " + entry.name + " " + range);
+        card.append(element("strong", entry.name));
+        if (cell.rowSpan > 1) card.append(element("span", range.replace(/:00/g, "")));
+        card.addEventListener("click", () => {
+          document.getElementById("detail-name").textContent = entry.name;
+          document.getElementById("detail-time").textContent = day.key + " " + day.weekday + " · " + range;
+          document.getElementById("details").showModal();
+        });
+        cell.append(card);
       } else {
-        const link = element("a", "", "slot");
-        const params = new URLSearchParams({ date: day.key, start: clock(start) });
-        link.href = `./booking.html?${params}`;
-        link.setAttribute("aria-label", `${day.label} ${clock(start)}–${clock(start + STEP)}，新增預約`);
-        row.insertCell().append(link);
+        row.insertCell();
       }
     }
   }
