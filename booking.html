@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新增預約｜NUK HOT MUSIC</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body data-page="booking">
+  <main class="shell narrow">
+    <header>
+      <div class="top"><span class="brand">NUK HOT MUSIC</span><a class="help" href="./rules.html">？ 使用說明</a></div>
+      <div class="title-row"><h1>新增預約</h1><a class="help" href="./index.html">返回時段表</a></div>
+    </header>
+    <p class="notice">測試資料｜未連接資料庫、未驗證密碼。請使用測試名稱。</p>
+    <form id="booking-form" autocomplete="off" hidden>
+      <label for="date">預約日期 <span>台北時間</span></label>
+      <select id="date" required></select>
+      <div class="time-fields">
+        <div><label for="start">開始時間</label><select id="start" required></select></div>
+        <div><label for="end">結束時間</label><select id="end" required></select></div>
+      </div>
+      <p class="hint field-note">每 30 分鐘一格，同日不限時長，最晚至 22:00。</p>
+      <label for="guest">姓名 <span>公開顯示</span></label>
+      <input id="guest" type="text" maxlength="30" required placeholder="例：測試團員" aria-describedby="guest-note">
+      <p class="hint field-note" id="guest-note">姓名會顯示在時段表，請填測試名稱。</p>
+      <label for="password">共用密碼</label>
+      <input id="password" type="password" disabled placeholder="測試版停用" aria-describedby="password-note">
+      <p class="hint field-note" id="password-note">本版不收集密碼，請勿輸入真實密碼。</p>
+      <p id="form-feedback" class="feedback error" role="alert" hidden></p>
+      <button class="button submit" type="submit">送出測試預約</button>
+    </form>
+    <noscript><p>請啟用 JavaScript 使用預約表單。</p></noscript>
+    <footer>NUK HOT MUSIC · v0.7</footer>
+  </main>
+</body>
+</html>

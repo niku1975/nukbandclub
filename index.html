@@ -1,13 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NUK HOT MUSIC</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>社辦預約系統｜NUK HOT MUSIC</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
 </head>
-<body>
-    <h1>NUK HOT MUSIC</h1>
-    <h2>社辦預約系統</h2>
-    <p>網站架設測試成功</p>
+<body data-page="schedule">
+  <main class="shell">
+    <header>
+      <div class="top"><span class="brand">NUK HOT MUSIC</span><a class="help" href="./rules.html">？ 使用說明</a></div>
+      <div class="title-row"><h1>社辦預約系統</h1><a class="button" href="./booking.html">新增預約</a></div>
+    </header>
+    <p class="notice" id="demo">測試資料｜未連接資料庫、未驗證密碼。請勿輸入真實密碼或姓名。</p>
+    <section aria-labelledby="schedule-title">
+      <div class="section-head"><h2 id="schedule-title">七天時段表</h2><span>台北時間</span></div>
+      <p class="hint" id="schedule-hint">點選空白格預填時段。左右滑動查看其他日期。</p>
+      <p id="feedback" class="feedback" role="status" hidden></p>
+      <div class="calendar" tabindex="0" role="region" aria-labelledby="schedule-title" aria-describedby="schedule-hint">
+        <table id="schedule" aria-labelledby="schedule-title"></table>
+      </div>
+    </section>
+    <noscript><p>請啟用 JavaScript 查看時段表。</p></noscript>
+    <footer>NUK HOT MUSIC · v0.7</footer>
+  </main>
 </body>
 </html>
